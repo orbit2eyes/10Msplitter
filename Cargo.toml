@@ -1,0 +1,31 @@
+[package]
+name = "tensplitter"
+version = "1.0.0"
+edition = "2021"
+
+[[bin]]
+name = "10MINsplitter"
+path = "src/main.rs"
+
+[lib]
+name = "tensplitter"
+path = "src/lib.rs"
+
+[dependencies]
+ratatui = { version = "0.26", features = ["crossterm"] }
+crossterm = "0.27"
+rfd = "0.15"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = "0.4"
+clap = { version = "4.4", features = ["derive"] }
+log = { version = "0.4", features = ["std"] }
+env_logger = { version = "0.11" }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_System_Threading", "Win32_Foundation"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
